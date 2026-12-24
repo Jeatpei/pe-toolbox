@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>蔡老師工具箱｜一個入口</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(180deg,#10243e,#173a5e 45%,#f4f1e8 45.2%);color:#17233a;min-height:100vh}
+header{color:#fff;padding:28px 20px 22px;max-width:760px;margin:auto}h1{margin:0;font-size:30px;letter-spacing:.04em}header p{opacity:.85;margin:8px 0 0;line-height:1.5}
+main{max-width:760px;margin:auto;padding:6px 16px 40px}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.flow button{border:0;border-radius:18px;padding:16px 6px;font-size:18px;font-weight:800;background:#fff;box-shadow:0 4px 16px #0002;cursor:pointer}.flow button.on{background:#ff8a3d;color:#fff}
+input{width:100%;border:0;border-radius:16px;padding:15px 16px;font-size:17px;box-shadow:0 4px 16px #0002;margin-bottom:16px}
+h2{font-size:17px;margin:22px 4px 10px;color:#52627d;letter-spacing:.12em}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+a.card{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:20px;padding:18px;box-shadow:0 4px 16px #0001;min-height:118px}a.card:active{transform:scale(.98)}
+.ico{font-size:30px}.name{font-size:19px;font-weight:800;margin:8px 0 4px}.desc{color:#68758d;line-height:1.45;font-size:14px}.tag{display:inline-block;margin-top:10px;background:#eef3fb;color:#315b8f;border-radius:99px;padding:3px 9px;font-size:12px;font-weight:700}
+.note{color:#68758d;font-size:13px;line-height:1.6;margin:22px 4px}@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.name{font-size:17px}a.card{padding:15px}}
+</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="icon" href="assets/favicon.png"><meta name="theme-color" content="#0f2a43"></head><body><header><h1>🏃 蔡老師工具箱</h1><p>不用記網址。先想「現在要做什麼」，點下去就開。</p></header><main>
+<div class="flow"><button data-f="賽前">賽前</button><button data-f="賽中">賽中</button><button data-f="賽後">賽後</button></div>
+<input id="q" placeholder="搜尋：記分、計時、獎狀、雨天…">
+<div id="list"></div><p class="note">原型版：只放已上線、剛才逐一驗證能開的工具。覺得順手，再做成手機主畫面一個圖示的正式版；新工具（像手機快剪）上架後自動歸到對應分類，不用再多記一個網址。</p></main>
+<script>
+const T=[
+["賽前","📋","戰術畫板","站位、跑位，賽前講清楚","https://jeatpei.github.io/pe-tactics-board/"],
+["賽前","🏠","全能體育王","今天課表、單元、器材總入口","https://jeatpei.github.io/pe-hub/"],
+["賽中","🏆","班際賽程＆大記分板","賽程與比分，一眼看懂","https://jeatpei.github.io/pe-tournament-scoreboard/"],
+["賽中","⏱️","操場節拍計時＆多人碼表","節拍、計時、多人同時測","https://jeatpei.github.io/pe-rhythm-timer/"],
+["賽後","🎖️","班級小幫手","獎狀、榮譽卡、抽籤分組","https://jeatpei.github.io/pe-hub/tools/class-helper/"],
+["上課","🌧️","雨天室內遊戲","40 款，點開直接玩","https://jeatpei.github.io/pe-indoor-games/"],
+["放鬆","🌅","旅人停泊的歌","90 首，今日停泊、隨機連播","https://jeatpei.github.io/traveler-songs/app/"]];
+let f="";
+function render(){const q=document.getElementById('q').value.trim();const groups={};
+T.filter(t=>(!f||t[0]===f||t[0]==="上課"||t[0]==="放鬆")&&(!q||t.join(' ').includes(q))).forEach(t=>{(groups[t[0]]??=[]).push(t)});
+document.getElementById('list').innerHTML=Object.entries(groups).map(([g,ts])=>`<h2>${g}</h2><div class="grid">${ts.map(t=>`<a class="card" href="${t[4]}"><div class="ico">${t[1]}</div><div class="name">${t[2]}</div><div class="desc">${t[3]}</div><span class="tag">點開使用</span></a>`).join('')}</div>`).join('')||'<p class="note">找不到，換個關鍵字試試。</p>'}
+document.querySelectorAll('.flow button').forEach(b=>b.onclick=()=>{f=f===b.dataset.f?"":b.dataset.f;document.querySelectorAll('.flow button').forEach(x=>x.classList.toggle('on',x.dataset.f===f));render()});
+document.getElementById('q').oninput=render;render();
+</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script></body></html>
