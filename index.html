@@ -10,8 +10,8 @@ a.card{display:block;text-decoration:none;color:inherit;background:#fff;border-r
 .note{color:#68758d;font-size:13px;line-height:1.6;margin:22px 4px}@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.name{font-size:17px}a.card{padding:15px}}
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="icon" href="assets/favicon.png"><meta name="theme-color" content="#0f2a43"></head><body><header><h1>🏃 蔡老師工具箱</h1><p>不用記網址。先想「現在要做什麼」，點下去就開。</p></header><main>
 <div class="flow"><button data-f="賽前">賽前</button><button data-f="賽中">賽中</button><button data-f="賽後">賽後</button></div>
-<input id="q" placeholder="搜尋：記分、計時、獎狀、雨天…">
-<div id="list"></div><p class="note">原型版：只放已上線、剛才逐一驗證能開的工具。覺得順手，再做成手機主畫面一個圖示的正式版；新工具（像手機快剪）上架後自動歸到對應分類，不用再多記一個網址。</p></main>
+<input id="q" placeholder="搜尋：記分、計時、獎狀、快剪、同樂…">
+<div id="list"></div><p class="note">新工具上架後會歸進對應分類，不用再多記一個網址。</p></main>
 <script>
 const T=[
 ["賽前","📋","戰術畫板","站位、跑位，賽前講清楚","https://jeatpei.github.io/pe-tactics-board/"],
@@ -19,8 +19,10 @@ const T=[
 ["賽中","🏆","班際賽程＆大記分板","賽程與比分，一眼看懂","https://jeatpei.github.io/pe-tournament-scoreboard/"],
 ["賽中","⏱️","操場節拍計時＆多人碼表","節拍、計時、多人同時測","https://jeatpei.github.io/pe-rhythm-timer/"],
 ["賽後","🎖️","班級小幫手","獎狀、榮譽卡、抽籤分組","https://jeatpei.github.io/pe-hub/tools/class-helper/"],
+["賽後","✂️","手機無損快剪","剪比賽精華、抽出音檔","https://jeatpei.github.io/pe-quick-cut/"],
 ["上課","🌧️","雨天室內遊戲","40 款，點開直接玩","https://jeatpei.github.io/pe-indoor-games/"],
-["放鬆","🌅","旅人停泊的歌","90 首，今日停泊、隨機連播","https://jeatpei.github.io/traveler-songs/app/"]];
+["上課","🎉","台灣味聚會＆班級同樂機","聚會與班級同樂活動","https://jeatpei.github.io/tw-party-box/"],
+["放鬆","🌅","旅人停泊的歌","90 首，今日停泊、隨機連播","https://jeatpei.github.io/traveler-songs/app/"],["放鬆","🗺️","旅人足跡地圖","點亮台灣 22 縣市","https://jeatpei.github.io/traveler-map/"]];
 let f="";
 function render(){const q=document.getElementById('q').value.trim();const groups={};
 T.filter(t=>(!f||t[0]===f||t[0]==="上課"||t[0]==="放鬆")&&(!q||t.join(' ').includes(q))).forEach(t=>{(groups[t[0]]??=[]).push(t)});
