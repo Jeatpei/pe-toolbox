@@ -10,7 +10,7 @@ a.card{display:block;text-decoration:none;color:inherit;background:#fff;border-r
 .note{color:#68758d;font-size:13px;line-height:1.6;margin:22px 4px}@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.name{font-size:17px}a.card{padding:15px}}
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="icon" href="assets/favicon.png"><meta name="theme-color" content="#0f2a43"></head><body><header><h1>🏃 蔡老師工具箱</h1><p>不用記網址。先想「現在要做什麼」，點下去就開。</p></header><main>
 <div class="flow"><button data-f="賽前">賽前</button><button data-f="賽中">賽中</button><button data-f="賽後">賽後</button></div>
-<input id="q" placeholder="搜尋：記分、計時、獎狀、反應燈、音量、明信片、快剪、勇者、挖礦、卡丁車、體感、安靜、擬音、小樹苗、海港、台股…">
+<input id="q" placeholder="搜尋：記分、計時、獎狀、反應燈、音量、明信片、快剪、勇者、挖礦、卡丁車、體感、安靜、擬音、小樹苗、海港、海生館、彈珠、夾娃娃、台股…">
 <div id="list"></div><p class="note">新工具上架後會歸進對應分類，不用再多記一個網址。</p></main>
 <script>
 const T=[
@@ -34,6 +34,9 @@ const T=[
 ["上課","🌱","小樹苗 AI 伴學家教","1–6 年級知識星圖、集星獎勵","https://jeatpei.github.io/kid-deeptutor/"],
 ["放鬆","🌅","旅人停泊的歌","90 首，今日停泊、隨機連播","https://jeatpei.github.io/traveler-songs/app/"],["放鬆","🗺️","旅人足跡地圖","點亮台灣 22 縣市","https://jeatpei.github.io/traveler-map/"],
 ["放鬆","⚓","台灣海港小鎮","海港小鎮漫遊，放鬆逛逛","https://jeatpei.github.io/tw-harbor-city/"],
+["放鬆","🐠","墾丁星光海生館","活生態珊瑚礁水族箱，餵魚看海","https://jeatpei.github.io/kenting-reef-tank/"],
+["放鬆","🎱","台灣夜市彈珠王","懷舊木台彈珠，換大香腸","https://jeatpei.github.io/tw-pinball-king/"],
+["放鬆","🧸","台灣夜市夾娃娃機神手","甩爪保夾，娃娃展示牆","https://jeatpei.github.io/tw-claw-master/"],
 ["生活","📈","台股＆期貨操盤室","大盤 K 線與期貨資訊","https://jeatpei.github.io/tw-wealth-desk/"]];
 let f="";
 function render(){const q=document.getElementById('q').value.trim();const groups={};
