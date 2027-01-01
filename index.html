@@ -1,47 +1,216 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>蔡老師工具箱｜一個入口</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(180deg,#10243e,#173a5e 45%,#f4f1e8 45.2%);color:#17233a;min-height:100vh}
-header{color:#fff;padding:28px 20px 22px;max-width:760px;margin:auto}h1{margin:0;font-size:30px;letter-spacing:.04em}header p{opacity:.85;margin:8px 0 0;line-height:1.5}
-main{max-width:760px;margin:auto;padding:6px 16px 40px}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
-.flow button{border:0;border-radius:18px;padding:16px 6px;font-size:18px;font-weight:800;background:#fff;box-shadow:0 4px 16px #0002;cursor:pointer}.flow button.on{background:#ff8a3d;color:#fff}
-input{width:100%;border:0;border-radius:16px;padding:15px 16px;font-size:17px;box-shadow:0 4px 16px #0002;margin-bottom:16px}
-h2{font-size:17px;margin:22px 4px 10px;color:#52627d;letter-spacing:.12em}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-a.card{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:20px;padding:18px;box-shadow:0 4px 16px #0001;min-height:118px}a.card:active{transform:scale(.98)}
-.ico{font-size:30px}.name{font-size:19px;font-weight:800;margin:8px 0 4px}.desc{color:#68758d;line-height:1.45;font-size:14px}.tag{display:inline-block;margin-top:10px;background:#eef3fb;color:#315b8f;border-radius:99px;padding:3px 9px;font-size:12px;font-weight:700}
-.note{color:#68758d;font-size:13px;line-height:1.6;margin:22px 4px}@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.name{font-size:17px}a.card{padding:15px}}
-</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="icon" href="assets/favicon.png"><meta name="theme-color" content="#0f2a43"></head><body><header><h1>🏃 蔡老師工具箱</h1><p>不用記網址。先想「現在要做什麼」，點下去就開。</p></header><main>
-<div class="flow"><button data-f="賽前">賽前</button><button data-f="賽中">賽中</button><button data-f="賽後">賽後</button></div>
-<input id="q" placeholder="搜尋：記分、計時、獎狀、反應燈、音量、明信片、快剪、勇者、挖礦、卡丁車、體感、安靜、擬音、小樹苗、海港、海生館、彈珠、夾娃娃、台股…">
-<div id="list"></div><p class="note">新工具上架後會歸進對應分類，不用再多記一個網址。</p></main>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>蔡老師軟體站｜作品入口</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#24352c;--sub:#5f7268;--green:#2f6b4f;--green2:#3d8563;--cream:#faf7ef;--card:#fff;--line:#e7e2d4;--amber:#e8a33d}
+body{margin:0;font-family:-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+.wrap{max-width:1080px;margin:auto;padding:0 22px 130px}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-weight:900;font-size:19px;color:var(--green)}
+.logo span{color:var(--amber)}
+.topbar a{color:var(--green);text-decoration:none;font-weight:700;font-size:15px;border:1.5px solid #cfdccf;background:#fff;padding:9px 16px;border-radius:999px}
+.hero{position:relative;padding:64px 0 72px;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-120px;top:-80px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,#dcebd9 0%,transparent 70%)}
+.hero:after{content:"";position:absolute;left:-140px;bottom:-160px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,#f6e8c8 0%,transparent 70%)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.eyebrow{letter-spacing:.22em;font-size:13px;font-weight:800;color:var(--green2)}
+h1{font-size:clamp(42px,7vw,68px);line-height:1.15;margin:16px 0 18px}
+h1 em{font-style:normal;color:var(--green);box-shadow:inset 0 -14px 0 #f3dfae}
+.lead{font-size:18px;color:var(--sub);margin:0 0 30px;max-width:30em}
+.cta{display:inline-block;background:var(--green);color:#fff;font-weight:900;font-size:17px;padding:16px 28px;border-radius:999px;text-decoration:none;box-shadow:0 12px 26px rgba(47,107,79,.28)}
+.cta:hover{background:var(--green2)}
+.cta-sub{display:block;margin-top:14px;color:var(--sub);font-size:14px}
+.demo{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:0 24px 50px rgba(60,80,60,.12);transform:rotate(1.2deg);transition:.18s}
+.demo:hover{transform:rotate(0) translateY(-4px)}
+.demo small{letter-spacing:.18em;font-weight:800;color:var(--green2);font-size:12px}
+.demo .big{font-size:52px;margin:14px 0 6px}
+.demo h3{margin:0 0 6px;font-size:28px}
+.demo p{margin:0 0 18px;color:var(--sub);font-size:16px}
+.demo-row{display:flex;justify-content:space-between;align-items:center;background:#f4f7f0;border-radius:16px;padding:14px 18px;margin-top:10px;font-size:16px}
+.pill{background:#eef4e6;color:var(--green);font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px}
+.searchbar{position:relative;z-index:1;margin:6px 0 8px}
+.search{width:100%;padding:18px 22px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:16px;outline:none;box-shadow:0 8px 24px rgba(60,80,60,.07)}
+.search:focus{border-color:var(--green2)}
+.chips{display:flex;gap:8px;overflow:auto;padding:16px 2px 4px}
+.chip{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--sub);padding:9px 18px;border-radius:999px;cursor:pointer;font-size:15px;font-family:inherit}
+.chip.on{background:var(--green);color:#fff;font-weight:800;border-color:var(--green)}
+section.scene{padding:72px 0 8px}
+.scene h2{font-size:clamp(30px,5vw,44px);line-height:1.25;margin:12px 0 10px}
+.scene .desc{color:var(--sub);font-size:17px;margin:0 0 34px;max-width:36em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px;box-shadow:0 8px 26px rgba(60,80,60,.06);transition:.18s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(60,80,60,.13)}
+.icon{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:color-mix(in srgb,var(--c) 15%,#fff)}
+.card h3{margin:20px 0 8px;font-size:23px}
+.card p{margin:0;color:var(--sub);font-size:16px}
+.tag{display:inline-block;margin-top:18px;font-size:13px;font-weight:800;color:color-mix(in srgb,var(--c) 70%,#234);background:color-mix(in srgb,var(--c) 13%,#fff);padding:5px 13px;border-radius:999px}
+.go{display:block;margin-top:16px;font-weight:900;color:var(--green)}
+.closing{text-align:center;padding:110px 0 30px}
+.closing h2{font-size:clamp(32px,6vw,52px);margin:14px 0 16px;line-height:1.25}
+.closing p{color:var(--sub);font-size:17px;margin:0 0 32px}
+.empty{display:none;text-align:center;color:#9db0a4;padding:60px 0;font-size:17px}
+.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;width:min(640px,calc(100% - 24px));display:flex;justify-content:space-around;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:12px;box-shadow:0 16px 38px rgba(60,80,60,.16);z-index:5}
+.bottom a{color:var(--sub);text-decoration:none;text-align:center;font-size:12px;font-weight:700}
+.bottom b{display:block;font-size:22px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr;gap:40px}.hero{padding:40px 0 56px}section.scene{padding:56px 0 4px}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.card{padding:26px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="topbar">
+    <div class="logo">🌿 蔡老師<span>．</span>軟體站</div>
+    <a href="https://jeatpei.github.io/pe-hub/" target="_blank" rel="noopener">← 前往教學站</a>
+  </div>
+
+  <!-- Hero：大標 + 精選示範先行 -->
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">一個一個做好的小作品</div>
+        <h1>想玩什麼，<br><em>點開</em>就開始</h1>
+        <p class="lead">遊戲、音樂、股票、工具都在這裡。不用下載、不用註冊，手機點開就能玩，玩完關掉就好。</p>
+        <a class="cta" href="https://jeatpei.github.io/traveler-songs/" target="_blank" rel="noopener">先聽一首歌 →</a>
+        <span class="cta-sub">24 個公開作品，舊站與未公開的不混進來</span>
+      </div>
+      <a class="demo" href="https://jeatpei.github.io/traveler-songs/" target="_blank" rel="noopener" aria-label="精選示範：旅人停泊的歌">
+        <small>🌅 精選示範</small>
+        <div class="big">🎵</div>
+        <h3>旅人停泊的歌</h3>
+        <p>90 首歌、9 個港灣，累的時候停靠一下。</p>
+        <div class="demo-row"><span>🎮 遊戲</span><span class="pill">11 款</span></div>
+        <div class="demo-row"><span>🎵 音樂</span><span class="pill">4 個</span></div>
+        <div class="demo-row"><span>📈 股票</span><span class="pill">2 個</span></div>
+      </a>
+    </div>
+  </header>
+
+  <div class="searchbar">
+    <input class="search" placeholder="🔍 搜尋作品名稱或分類…">
+    <div class="chips">
+      <button class="chip on" data-cat="全部">全部</button>
+      <button class="chip" data-cat="遊戲">想玩一局</button>
+      <button class="chip" data-cat="音樂放鬆">聽歌放鬆</button>
+      <button class="chip" data-cat="股票">看盤練習</button>
+      <button class="chip" data-cat="學習">孩子探索</button>
+      <button class="chip" data-cat="工具">順手工具</button>
+      <button class="chip" data-cat="教學連結">回教學站</button>
+    </div>
+  </div>
+
+  <section class="scene">
+    <div class="eyebrow">遊戲</div>
+    <h2>想玩一局？<br>挑一個點開就好</h2>
+    <p class="desc">撞球、全壘打、夜市功夫——都是手機優先的小遊戲，通勤或休息時來一局。</p>
+    <div class="grid">
+      <a class="card" style="--c:#e8708a" data-cat="遊戲" href="https://jeatpei.github.io/tw-neon-billiards/" target="_blank" rel="noopener"><div class="icon">🎱</div><h3>霓虹撞球館</h3><p>瞄準、拉桿、進袋，手感自己試。</p><span class="tag">遊戲</span><span class="go">點開就玩 →</span></a>
+      <a class="card" style="--c:#e8708a" data-cat="遊戲" href="https://jeatpei.github.io/tw-homerun-derby/" target="_blank" rel="noopener"><div class="icon">⚾</div><h3>全壘打大賽</h3><p>抓準時機揮棒，看能轟幾支。</p><span class="tag">遊戲</span><span class="go">點開就玩 →</span></a>
+      <a class="card" style="--c:#e8708a" data-cat="遊戲" href="https://jeatpei.github.io/tw-nightmarket-brawler/" target="_blank" rel="noopener"><div class="icon">🥋</div><h3>夜市功夫</h3><p>在夜市裡闖關，越打越熱鬧。</p><span class="tag">遊戲</span><span class="go">點開就玩 →</span></a>
+      <a class="card" style="--c:#e8708a" data-cat="遊戲" href="https://jeatpei.github.io/tw-pinball-king/" target="_blank" rel="noopener"><div class="icon">🎰</div><h3>彈珠台之王</h3><p>彈珠落下來的那幾秒最刺激。</p><span class="tag">遊戲</span><span class="go">點開就玩 →</span></a>
+      <a class="card" style="--c:#e8708a" data-cat="遊戲" href="https://jeatpei.github.io/tw-claw-master/" target="_blank" rel="noopener"><div class="icon">🧸</div><h3>夾娃娃大師</h3><p>不用投幣，夾到算你的。</p><span class="tag">遊戲</span><span class="go">點開就玩 →</span></a>
+      <a class="card" style="--c:#e8708a" data-cat="遊戲" href="https://jeatpei.github.io/campus-kart/" target="_blank" rel="noopener"><div class="icon">🏎️</div><h3>校園卡丁車</h3><p>在校園裡飆一圈，別撞到角錐。</p><span class="tag">遊戲</span><span class="go">點開就玩 →</span></a>
+      <a class="card" style="--c:#e8708a" data-cat="遊戲" href="https://jeatpei.github.io/tw-party-box/" target="_blank" rel="noopener"><div class="icon">🎉</div><h3>派對盒</h3><p>朋友聚在一起時的小遊戲集合。</p><span class="tag">遊戲</span><span class="go">點開就玩 →</span></a>
+      <a class="card" style="--c:#e8708a" data-cat="遊戲" href="https://jeatpei.github.io/tw-harbor-city/" target="_blank" rel="noopener"><div class="icon">🌆</div><h3>港灣城市</h3><p>慢慢逛一座靠海的小城市。</p><span class="tag">遊戲</span><span class="go">點開就玩 →</span></a>
+      <a class="card" style="--c:#e8708a" data-cat="遊戲" href="https://jeatpei.github.io/playground-dome/" target="_blank" rel="noopener"><div class="icon">🛸</div><h3>遊樂場穹頂</h3><p>在穹頂裡面玩，抬頭就是天空。</p><span class="tag">遊戲</span><span class="go">點開就玩 →</span></a>
+      <a class="card" style="--c:#e8708a" data-cat="遊戲" href="https://jeatpei.github.io/foley-mystery/" target="_blank" rel="noopener"><div class="icon">🎧</div><h3>擬音之謎</h3><p>閉上眼睛聽，這是什麼聲音？</p><span class="tag">遊戲</span><span class="go">點開就玩 →</span></a>
+      <a class="card" style="--c:#e8708a" data-cat="遊戲" href="https://jeatpei.github.io/hero-habit-rpg/" target="_blank" rel="noopener"><div class="icon">⚔️</div><h3>習慣 RPG</h3><p>把好習慣變成打怪升級。</p><span class="tag">遊戲</span><span class="go">點開就玩 →</span></a>
+    </div>
+  </section>
+
+  <section class="scene">
+    <div class="eyebrow">音樂與放鬆</div>
+    <h2>累了就停靠一下，<br>聽首歌再走</h2>
+    <p class="desc">歌、地圖、水族箱——不用操作，點開慢慢看、慢慢聽就好。</p>
+    <div class="grid">
+      <a class="card" style="--c:#e8a33d" data-cat="音樂放鬆" href="https://jeatpei.github.io/traveler-songs/" target="_blank" rel="noopener"><div class="icon">🌅</div><h3>旅人停泊的歌</h3><p>90 首歌、9 個港灣，感覺對了再聽。</p><span class="tag">音樂</span><span class="go">打開看看 →</span></a>
+      <a class="card" style="--c:#e8a33d" data-cat="音樂放鬆" href="https://jeatpei.github.io/traveler-map/" target="_blank" rel="noopener"><div class="icon">🗺️</div><h3>旅人地圖</h3><p>跟著地圖走，看看歌停在哪裡。</p><span class="tag">音樂</span><span class="go">打開看看 →</span></a>
+      <a class="card" style="--c:#e8a33d" data-cat="音樂放鬆" href="https://jeatpei.github.io/code-mv-studio/" target="_blank" rel="noopener"><div class="icon">🎬</div><h3>MV 工作室</h3><p>把歌做成畫面，自己當導演。</p><span class="tag">音樂</span><span class="go">打開看看 →</span></a>
+      <a class="card" style="--c:#e8a33d" data-cat="音樂放鬆" href="https://jeatpei.github.io/street-band-jam/" target="_blank" rel="noopener"><div class="icon">🎸</div><h3>街頭樂團</h3><p>隨手彈一段，街頭就是舞台。</p><span class="tag">音樂</span><span class="go">打開看看 →</span></a>
+      <a class="card" style="--c:#22b8a6" data-cat="音樂放鬆" href="https://jeatpei.github.io/kenting-reef-tank/" target="_blank" rel="noopener"><div class="icon">🐠</div><h3>墾丁水族箱</h3><p>看魚游來游去，什麼都不用做。</p><span class="tag">放鬆</span><span class="go">打開看看 →</span></a>
+    </div>
+  </section>
+
+  <section class="scene">
+    <div class="eyebrow">股票</div>
+    <h2>看盤不用術語，<br>白話就夠了</h2>
+    <p class="desc">操盤室和 K 線練習，用散戶聽得懂的話講，不裝專業。</p>
+    <div class="grid">
+      <a class="card" style="--c:#2fb98a" data-cat="股票" href="https://jeatpei.github.io/tw-wealth-desk/" target="_blank" rel="noopener"><div class="icon">📈</div><h3>台股操盤室</h3><p>持股、回測、紀律，一頁看完。</p><span class="tag">股票</span><span class="go">打開看看 →</span></a>
+      <a class="card" style="--c:#2fb98a" data-cat="股票" href="https://jeatpei.github.io/tw-kline-arena/" target="_blank" rel="noopener"><div class="icon">🕯️</div><h3>台股 K 線競技場</h3><p>盲測對決加復盤，練眼力不花錢。</p><span class="tag">股票</span><span class="go">打開看看 →</span></a>
+    </div>
+  </section>
+
+  <section class="scene">
+    <div class="eyebrow">學習</div>
+    <h2>孩子自己探索，<br>大人陪著看就好</h2>
+    <p class="desc">魔法學院在教學站，這裡留一張連結卡；兒童家教陪孩子慢慢問。</p>
+    <div class="grid">
+      <a class="card" style="--c:#a87fd6" data-cat="學習" href="https://jeatpei.github.io/pe-magic-academy/" target="_blank" rel="noopener"><div class="icon">🏰</div><h3>魔法學院（教學站）</h3><p>120 題闖關，QR 登入自己玩。</p><span class="tag">學習</span><span class="go">打開看看 →</span></a>
+      <a class="card" style="--c:#a87fd6" data-cat="學習" href="https://jeatpei.github.io/kid-deeptutor/" target="_blank" rel="noopener"><div class="icon">🤖</div><h3>兒童家教</h3><p>孩子自己問，慢慢學會想。</p><span class="tag">學習</span><span class="go">打開看看 →</span></a>
+    </div>
+  </section>
+
+  <section class="scene">
+    <div class="eyebrow">工具</div>
+    <h2>順手的小工具，<br>一個只做一件事</h2>
+    <p class="desc">剪影片、找工具，不用安裝，瀏覽器打開就能用。</p>
+    <div class="grid">
+      <a class="card" style="--c:#2ea6cf" data-cat="工具" href="https://jeatpei.github.io/pe-quick-cut/" target="_blank" rel="noopener"><div class="icon">✂️</div><h3>快速剪輯</h3><p>手機上把影片剪好直接輸出。</p><span class="tag">工具</span><span class="go">打開看看 →</span></a>
+      <a class="card" style="--c:#2ea6cf" data-cat="工具" href="https://jeatpei.github.io/pe-toolbox/" target="_blank" rel="noopener"><div class="icon">🧰</div><h3>蔡老師工具箱（現站）</h3><p>現在的工具箱入口，習慣照舊。</p><span class="tag">工具</span><span class="go">打開看看 →</span></a>
+    </div>
+  </section>
+
+  <section class="scene">
+    <div class="eyebrow">教學連結</div>
+    <h2>要上課了？<br>回教學站</h2>
+    <p class="desc">今日卡、課表、雨天備案都在教學站，這裡留兩個最常用的門。</p>
+    <div class="grid">
+      <a class="card" style="--c:#e8a33d" data-cat="教學連結" href="https://jeatpei.github.io/pe-hub/" target="_blank" rel="noopener"><div class="icon">🏟️</div><h3>全能體育王 pe-hub</h3><p>回到教學入口，30 秒準備好。</p><span class="tag">教學連結</span><span class="go">打開看看 →</span></a>
+      <a class="card" style="--c:#5b93e6" data-cat="教學連結" href="https://jeatpei.github.io/pe-indoor-games/" target="_blank" rel="noopener"><div class="icon">🌧️</div><h3>雨天答題 40 款</h3><p>下雨改室內，觸屏直接玩。</p><span class="tag">教學連結</span><span class="go">打開看看 →</span></a>
+    </div>
+  </section>
+
+  <div class="empty">找不到，換個關鍵字試試</div>
+
+  <section class="closing">
+    <div class="eyebrow">蔡老師軟體站</div>
+    <h2>慢慢做，<br>慢慢累積</h2>
+    <p>每個作品都是一個小想法，點開玩玩看就好。</p>
+    <a class="cta" href="https://jeatpei.github.io/traveler-songs/" target="_blank" rel="noopener">先聽一首歌 →</a>
+  </section>
+</main>
+
+<nav class="bottom">
+  <a href="https://jeatpei.github.io/tw-neon-billiards/" target="_blank" rel="noopener"><b>🎮</b>遊戲</a>
+  <a href="https://jeatpei.github.io/traveler-songs/" target="_blank" rel="noopener"><b>🎵</b>音樂</a>
+  <a href="https://jeatpei.github.io/tw-wealth-desk/" target="_blank" rel="noopener"><b>📈</b>股票</a>
+  <a href="https://jeatpei.github.io/kid-deeptutor/" target="_blank" rel="noopener"><b>📚</b>學習</a>
+  <a href="https://jeatpei.github.io/pe-hub/" target="_blank" rel="noopener"><b>🏟️</b>教學站</a>
+</nav>
+
 <script>
-const T=[
-["賽前","📋","戰術畫板","站位、跑位，賽前講清楚","https://jeatpei.github.io/pe-tactics-board/"],
-["賽前","🏠","全能體育王","今天課表、單元、器材總入口","https://jeatpei.github.io/pe-hub/"],
-["賽中","🏆","班際賽程＆大記分板","賽程與比分，一眼看懂","https://jeatpei.github.io/pe-tournament-scoreboard/"],
-["賽中","⏱️","操場節拍計時＆多人碼表","節拍、計時、多人同時測","https://jeatpei.github.io/pe-rhythm-timer/"],
-["賽後","🎖️","班級小幫手","獎狀、榮譽卡、抽籤分組","https://jeatpei.github.io/pe-hub/tools/class-helper/"],
-["賽後","✂️","手機無損快剪","剪比賽精華、抽出音檔","https://jeatpei.github.io/pe-quick-cut/"],
-["上課","⚡","反應燈","拍燈挑戰，單人連拍、雙人對決","https://jeatpei.github.io/pe-hub/tools/reaction-light/"],
-["上課","🔊","音量測試","測麥克風權限與相對音量，不錄音","https://jeatpei.github.io/pe-hub/tools/volume-test/index.html"],
-["上課","💌","照片明信片","照片加一句話，下載圖卡","https://jeatpei.github.io/pe-hub/tools/photo-postcard/index.html"],
-["上課","🌧️","雨天室內遊戲","40 款，點開直接玩","https://jeatpei.github.io/pe-indoor-games/"],
-["上課","🎉","台灣味聚會＆班級同樂機","聚會與班級同樂活動","https://jeatpei.github.io/tw-party-box/"],
-["上課","⚔️","操場勇者","習慣打怪、寒暑假運動冒險","https://jeatpei.github.io/hero-habit-rpg/"],
-["上課","⛏️","操場地底大挖礦","像素校園挖礦守護戰，班級英雄榜","https://jeatpei.github.io/playground-dome/"],
-["上課","🏎️","校園卡丁車","偽 3D 像素操場賽車，台灣校園大獎賽","https://jeatpei.github.io/campus-kart/"],
-["上課","🎥","雨天教室體感大作戰","9 款鏡頭體感，教室大螢幕開戰","https://jeatpei.github.io/rainy-pe-motion/"],
-["上課","🥚","教室安靜魔法牆","開麥克風守音量，別吵醒恐龍蛋","https://jeatpei.github.io/quiet-classroom-wall/"],
-["上課","🎧","盲聽擬音劇場","連續聲音猜劇情，全班一起玩","https://jeatpei.github.io/foley-mystery/"],
-["上課","🌱","小樹苗 AI 伴學家教","1–6 年級知識星圖、集星獎勵","https://jeatpei.github.io/kid-deeptutor/"],
-["放鬆","🌅","旅人停泊的歌","90 首，今日停泊、隨機連播","https://jeatpei.github.io/traveler-songs/app/"],["放鬆","🗺️","旅人足跡地圖","點亮台灣 22 縣市","https://jeatpei.github.io/traveler-map/"],
-["放鬆","⚓","台灣海港小鎮","海港小鎮漫遊，放鬆逛逛","https://jeatpei.github.io/tw-harbor-city/"],
-["放鬆","🐠","墾丁星光海生館","活生態珊瑚礁水族箱，餵魚看海","https://jeatpei.github.io/kenting-reef-tank/"],
-["放鬆","🎱","台灣夜市彈珠王","懷舊木台彈珠，換大香腸","https://jeatpei.github.io/tw-pinball-king/"],
-["放鬆","🧸","台灣夜市夾娃娃機神手","甩爪保夾，娃娃展示牆","https://jeatpei.github.io/tw-claw-master/"],
-["生活","📈","台股＆期貨操盤室","大盤 K 線與期貨資訊","https://jeatpei.github.io/tw-wealth-desk/"]];
-let f="";
-function render(){const q=document.getElementById('q').value.trim();const groups={};
-T.filter(t=>(!f||t[0]===f||t[0]==="上課"||t[0]==="放鬆")&&(!q||t.join(' ').includes(q))).forEach(t=>{(groups[t[0]]??=[]).push(t)});
-document.getElementById('list').innerHTML=Object.entries(groups).map(([g,ts])=>`<h2>${g}</h2><div class="grid">${ts.map(t=>`<a class="card" href="${t[4]}"><div class="ico">${t[1]}</div><div class="name">${t[2]}</div><div class="desc">${t[3]}</div><span class="tag">點開使用</span></a>`).join('')}</div>`).join('')||'<p class="note">找不到，換個關鍵字試試。</p>'}
-document.querySelectorAll('.flow button').forEach(b=>b.onclick=()=>{f=f===b.dataset.f?"":b.dataset.f;document.querySelectorAll('.flow button').forEach(x=>x.classList.toggle('on',x.dataset.f===f));render()});
-document.getElementById('q').oninput=render;render();
-</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script></body></html>
+const q=document.querySelector('.search'),cards=[...document.querySelectorAll('.card')],chips=[...document.querySelectorAll('.chip')],scenes=[...document.querySelectorAll('section.scene')];
+let cat='全部';
+function filt(){
+  let n=0;
+  cards.forEach(c=>{
+    const ok=(cat==='全部'||c.dataset.cat===cat)&&c.textContent.toLowerCase().includes(q.value.trim().toLowerCase());
+    c.style.display=ok?'':'none'; if(ok)n++;
+  });
+  scenes.forEach(s=>{
+    const any=[...s.querySelectorAll('.card')].some(c=>c.style.display!=='none');
+    s.style.display=any?'':'none';
+  });
+  document.querySelector('.empty').style.display=n?'none':'block';
+}
+q.addEventListener('input',filt);
+chips.forEach(ch=>ch.addEventListener('click',()=>{
+  chips.forEach(x=>x.classList.remove('on'));ch.classList.add('on');cat=ch.dataset.cat;filt();
+}));
+</script>
+</body>
+</html>
